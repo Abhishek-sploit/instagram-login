@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Security Demo</title>
+  <style>
+    :root {
+      --navy: #07162f;
+      --blue: #315fe8;
+      --text: #f7f9ff;
+      --muted: #b8c2d8;
+      --line: #5d6c86;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #07162f, #10284d);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    main {
+      width: min(430px, 100%);
+      padding: 38px;
+      border: 1px solid rgba(184, 194, 216, 0.28);
+      border-radius: 20px;
+      background: rgba(10, 25, 52, 0.96);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .mark {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #43a1ff, #315fe8);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+      text-align: center;
+    }
+    .subtitle {
+      margin: 0 0 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      margin: 0 0 7px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    input {
+      width: 100%;
+      height: 54px;
+      margin-bottom: 16px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      font: inherit;
+      outline: none;
+    }
+    input:focus {
+      border-color: #74a5ff;
+      box-shadow: 0 0 0 3px rgba(49, 95, 232, 0.18);
+    }
+    button {
+      width: 100%;
+      height: 50px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 25px;
+      background: var(--blue);
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .note {
+      margin: 22px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand"><span class="mark" aria-hidden="true">A</span>Account Demo</div>
+    <h1>Sign in</h1>
+    <p class="subtitle">Safe classroom security demonstration</p>
+    <form id="demo-form" autocomplete="off">
+      <label for="username">Username</label>
+      <input id="username" value="class_student" autocomplete="off" required>
+      <label for="password">Password</label>
+      <input id="password" type="password" value="fake-password" autocomplete="off" required>
+      <button type="submit">Continue</button>
+    </form>
+    <p class="note">Use fake values only. This demo stores no credentials.</p>
+  </main>
+  <script>
+    document.getElementById('demo-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      window.location.href = 'result.html';
+    });
+  </script>
+</body>
+</html>
